@@ -1,0 +1,352 @@
+.page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px 72px;
+  color: #0b0b0b;
+  font-family: var(--font-geist-sans);
+  background:
+    radial-gradient(circle at top left, rgba(255, 205, 178, 0.35), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(156, 220, 235, 0.3), transparent 45%);
+}
+
+.main {
+  width: min(1080px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.greetingCard {
+  position: relative;
+  border-radius: 32px;
+  background: linear-gradient(135deg, #ffffff, #f9fbff);
+  padding: 32px;
+  box-shadow:
+    0 20px 40px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.characters {
+  display: flex;
+  gap: 16px;
+}
+
+.character {
+  font-size: clamp(72px, 12vw, 120px);
+  line-height: 1;
+  font-weight: 700;
+  color: #111827;
+  text-shadow: 0 18px 30px rgba(15, 23, 42, 0.12);
+}
+
+.pinyin {
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+.definition {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #364152;
+  max-width: 320px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: #111827;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.actionButton:nth-of-type(2) {
+  background: rgba(37, 99, 235, 0.09);
+  color: #1d4ed8;
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.18);
+}
+
+.actionButton:disabled {
+  cursor: not-allowed;
+  background: rgba(148, 163, 184, 0.3);
+  color: rgba(71, 85, 105, 0.9);
+  box-shadow: none;
+}
+
+.actionButton:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(15, 23, 42, 0.14);
+}
+
+.actionButton:nth-of-type(2):not(:disabled):hover {
+  background: rgba(37, 99, 235, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.36);
+}
+
+.exampleCard {
+  border-radius: 32px;
+  padding: 32px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(217, 249, 157, 0.3));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  backdrop-filter: blur(12px);
+}
+
+.exampleCard h2 {
+  font-size: 28px;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.examplePhrase {
+  font-size: 32px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.exampleTranslation {
+  font-size: 18px;
+  color: #3b4a65;
+}
+
+.details {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tonePanel,
+.practicePanel {
+  border-radius: 28px;
+  background: #ffffff;
+  padding: 28px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tonePanel h3,
+.practicePanel h3 {
+  font-size: 22px;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.toneList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toneItem {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.toneLabel {
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.toneName {
+  justify-self: end;
+  font-size: 14px;
+  color: #475569;
+}
+
+.toneDescription {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3f4c63;
+}
+
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 18px;
+  color: #1e293b;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.stepItem {
+  padding-left: 4px;
+}
+
+.tip {
+  margin-top: auto;
+  font-size: 14px;
+  color: #475569;
+  background: rgba(37, 99, 235, 0.08);
+  padding: 14px 16px;
+  border-radius: 18px;
+}
+
+@media (max-width: 960px) {
+  .hero,
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 32px 16px 56px;
+  }
+
+  .greetingCard,
+  .exampleCard,
+  .tonePanel,
+  .practicePanel {
+    padding: 24px;
+  }
+
+  .characters {
+    gap: 12px;
+  }
+
+  .examplePhrase {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    color: #f8fafc;
+    background:
+      radial-gradient(circle at top left, rgba(76, 29, 149, 0.45), transparent 50%),
+      radial-gradient(circle at bottom right, rgba(15, 118, 110, 0.45), transparent 45%),
+      #020617;
+  }
+
+  .greetingCard {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.92));
+    box-shadow:
+      0 20px 40px rgba(2, 6, 23, 0.6),
+      inset 0 1px 0 rgba(148, 163, 184, 0.08);
+  }
+
+  .badge {
+    background: rgba(148, 163, 184, 0.12);
+    color: rgba(226, 232, 240, 0.8);
+  }
+
+  .character {
+    color: #f8fafc;
+    text-shadow: 0 22px 32px rgba(2, 6, 23, 0.7);
+  }
+
+  .pinyin {
+    color: #60a5fa;
+  }
+
+  .definition {
+    color: rgba(226, 232, 240, 0.78);
+  }
+
+  .actionButton {
+    background: rgba(248, 250, 252, 0.12);
+    color: #f8fafc;
+    box-shadow: inset 0 0 0 1px rgba(248, 250, 252, 0.18);
+  }
+
+  .actionButton:nth-of-type(2) {
+    background: rgba(37, 99, 235, 0.22);
+    color: #cbd5f5;
+    box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.5);
+  }
+
+  .exampleCard {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(22, 163, 74, 0.28));
+    color: #e2e8f0;
+  }
+
+  .exampleCard h2 {
+    color: #f8fafc;
+  }
+
+  .examplePhrase {
+    color: #f1f5f9;
+  }
+
+  .exampleTranslation {
+    color: rgba(226, 232, 240, 0.78);
+  }
+
+  .tonePanel,
+  .practicePanel {
+    background: rgba(15, 23, 42, 0.88);
+    box-shadow: 0 16px 32px rgba(2, 6, 23, 0.55);
+  }
+
+  .tonePanel h3,
+  .practicePanel h3 {
+    color: #f1f5f9;
+  }
+
+  .toneLabel {
+    color: #93c5fd;
+  }
+
+  .toneName {
+    color: rgba(203, 213, 225, 0.86);
+  }
+
+  .toneDescription {
+    color: rgba(226, 232, 240, 0.75);
+  }
+
+  .stepList {
+    color: rgba(226, 232, 240, 0.88);
+  }
+
+  .tip {
+    background: rgba(30, 64, 175, 0.28);
+    color: rgba(226, 232, 240, 0.84);
+  }
+}
